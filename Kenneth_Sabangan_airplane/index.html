@@ -61,7 +61,13 @@
 			
 		document.getElementById("enemies").innerHTML = content;
 	}
-	drawEnemies();
+
+	function moveEnemies() {
+		for (var i = 0; i < enemies.length; i++) {
+			enemies[i].top += 5
+		}
+	}
+
 
 	function drawPlayer() {
 		content = "";
@@ -69,7 +75,6 @@
 
 		document.getElementById("players").innerHTML = content;
 	}
-	drawPlayer();
 	
 	document.onkeydown = function(e) {
 		var getHeightOfBackground = getComputedStyle(document.getElementById('ocean')).height;
@@ -93,10 +98,18 @@
 		if (e.keyCode == 40 && player.top + 100 <= mapHeight) { // Down
 			player.top += 10;
 		}
-
 		drawPlayer();
-	
 	}
+
+	function gameLoop() {
+		drawPlayer();
+
+		moveEnemies();
+		drawEnemies();
+		setTimeout(gameLoop, 1000)
+	}
+	gameLoop();
+
 	</script>
 </body>
 </html>
