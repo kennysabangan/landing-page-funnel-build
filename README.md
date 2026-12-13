@@ -4,7 +4,7 @@
 
 > Portfolio demo. Lumenridge Solar is a **fictional** business. All reviews, prices, stats and partner names are sample data.
 
-**Live demo (planned):** [kenneth-funnel-demo.vercel.app](https://kenneth-funnel-demo.vercel.app)
+**Live demo:** [kenneth-funnel-demo.vercel.app](https://kenneth-funnel-demo.vercel.app)
 
 ---
 
@@ -48,9 +48,11 @@ Contact: [hello@scalesolving.com](mailto:hello@scalesolving.com) · GitHub: [@ke
 - Tailwind CSS v4
 - `next/font` (Fraunces + Inter), `next/image`
 - Playwright for screenshots and overflow checks
-- Deploys to Vercel with no configuration
+- Deployed on Vercel (auto-deploys from `master`) with no configuration
 
 ## Screenshots
+
+Full-page captures of the **live demo** at [kenneth-funnel-demo.vercel.app](https://kenneth-funnel-demo.vercel.app), taken with Playwright while running through the whole funnel at 1440 px and 390 px.
 
 | Desktop (1440 px) | Mobile (390 px) |
 | --- | --- |
