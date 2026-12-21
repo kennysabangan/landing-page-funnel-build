@@ -1,43 +1,44 @@
-import { DemoNotice, Footer } from "@/components/ui";
-import { SiteHeader } from "@/components/landing/SiteHeader";
-import { MobileStickyCta } from "@/components/landing/MobileStickyCta";
-import { DesktopStickyCta } from "@/components/landing/DesktopStickyCta";
+import { Calculator } from "@/components/Calculator";
+import { BookingSection } from "@/components/BookingSection";
+import { FunnelProvider } from "@/components/FunnelContext";
+import { MobileStickyCta } from "@/components/MobileStickyCta";
 import {
-  Benefits,
+  Comparison,
+  DemoNotice,
   Faq,
-  FinalCta,
-  Guarantee,
+  Footer,
+  Header,
   Hero,
-  HowItWorks,
-  OfferBar,
   Pricing,
+  Process,
   ProofBar,
   Testimonials,
-} from "@/components/landing/Sections";
+} from "@/components/Sections";
 
 export default function Home() {
   return (
-    <>
-      <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-50 focus:rounded-lg focus:bg-white focus:px-4 focus:py-2">
+    <FunnelProvider>
+      <a
+        href="#main"
+        className="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-50 focus:rounded-lg focus:bg-white focus:px-4 focus:py-2"
+      >
         Skip to content
       </a>
       <DemoNotice />
-      <OfferBar />
-      <SiteHeader />
+      <Header />
       <main id="main">
         <Hero />
         <ProofBar />
-        <Benefits />
-        <HowItWorks />
+        <Calculator />
+        <Comparison />
+        <Process />
         <Testimonials />
         <Pricing />
-        <Guarantee />
+        <BookingSection />
         <Faq />
-        <FinalCta />
       </main>
-      <Footer className="pb-20 md:pb-0" />
+      <Footer />
       <MobileStickyCta />
-      <DesktopStickyCta />
-    </>
+    </FunnelProvider>
   );
 }
