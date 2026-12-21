@@ -1,71 +1,63 @@
-# Lumenridge Solar: High-Converting Landing Page + Booking Funnel
+# High-Converting Landing Page & Multi-Step Funnel
 
-**A conversion-focused landing page and multi-step qualification funnel for a premium home-services business, built with Next.js, TypeScript and Tailwind by Kenneth Sabangan.**
+**A custom-coded landing page with a live ROI calculator and a 3-step booking funnel. Designed and built by Kenneth Sabangan with Next.js, TypeScript and Tailwind CSS.**
 
-> Portfolio demo. Lumenridge Solar is a **fictional** business. All reviews, prices, stats and partner names are sample data.
+### [View the live demo → kenneth-funnel-demo.vercel.app](https://kenneth-funnel-demo.vercel.app)
 
-**Live demo:** [kenneth-funnel-demo.vercel.app](https://kenneth-funnel-demo.vercel.app)
+![Desktop view: headline, call to action, photo and social proof, all visible without scrolling](docs/screenshot-desktop.jpg)
 
----
+> Portfolio demo. Alderway is a **fictional** studio. Its clients, reviews, prices and results are sample data, and the page says so.
 
-## About the builder
+## What it demonstrates
 
-**Kenneth Sabangan** is the founder of **ScaleSolving LLC**, an AI automation agency, and has been coding since 2020 (6+ years). This project shows the kind of lead-generation funnel he builds for service businesses: fast, accessible, mobile-first, and wired to capture and route leads.
+Most template sites ask a visitor to read, guess the price, then fill in a long form. This page gives them one offer, an estimate from their own numbers, and a time on the calendar.
 
-Contact: [hello@scalesolving.com](mailto:hello@scalesolving.com) · GitHub: [@kennysabangan](https://github.com/kennysabangan)
+| Live ROI calculator | Date and time picker |
+| --- | --- |
+| ![Calculator with sliders for traffic, enquiry rate, customer value and hours](docs/screenshot-calculator.jpg) | ![Booking funnel, step 2: month calendar and time slots](docs/screenshot-booking.jpg) |
 
----
+## Conversion architecture
 
-## Features
+| Section | Job on the page |
+| --- | --- |
+| **Hero and proof bar** | One promise, one primary action, and proof, all in the first 1280×769 screen |
+| **ROI calculator** | Four sliders and a cautious/typical switch update revenue, enquiries and hours saved as they move. Assumptions are printed underneath |
+| **Before and after** | Compares a template with a funnel at the four moments that decide a booking |
+| **Process, reviews, pricing** | Answers "how long", "does it work" and "how much" before asking for anything |
+| **Booking funnel** | 1. Goal and team size → 2. Date and time → 3. Contact details and confirmation |
+| **FAQ** | Handles the last objections, next to the form |
 
-### Landing page (`/`)
-- **Offer-first hero** with a real photo, outcome headline, star rating, two CTAs and a live "next free consultation" slot
-- **Social proof:** recognition wordmarks, key stats, and 6 testimonials with realistic customer photos and results
-- **Benefits**, a photo-led **3-step "How it works"**, and **packages** with a highlighted "Most popular" tier
-- **Offer stack** that totals the bonus value ($8,100) to justify acting now
-- **Double guarantee** block and an accessible **FAQ** (native `<details>`) that answers booking objections
-- **Sticky CTAs:** a bottom bar on mobile and a floating pill on desktop, both shown only after the hero
-- Announcement bar, closing CTA band, and a footer credit
+Details that make the funnel easier to finish:
 
-### Funnel
-1. **Qualification quiz (`/get-started`)**: 4 steps with a progress bar. Home ownership, bill size, priority, then contact details. Options auto-advance on tap; keyboard users get a Continue button. Renters get a soft, honest message instead of a dead end.
-2. **Instant savings estimate** shown before the contact form to raise completion.
-3. **Accessible form validation:** labelled fields, `autocomplete` and `inputMode` hints, inline errors linked with `aria-describedby`, `aria-invalid`, phone auto-formatting, and focus moved to the first invalid field.
-4. **Booking calendar (`/book`)**: mock availability over the next 10 business days, realistic "already booked" slots, real radio inputs for days and times.
-5. **Thank-you page (`/thank-you`)**: personalised confirmation, appointment card, **Add to calendar (.ics)** download, and clear next steps.
+- **Context carries forward.** A chosen package or calculator estimate is attached to the booking and shown on the confirmation.
+- **Nothing is lost.** Visitors can go back, change the time or retry after a failed request without retyping.
+- **Errors help.** Messages appear next to the field, focus moves to the first problem, and space is reserved so the button never jumps.
+- **A useful finish.** The confirmation has a booking summary, an `.ics` download and a Google Calendar link.
+- **On phones,** a sticky call to action appears only when no other one is on screen.
 
-### Quality
-- Light mode only; no horizontal scroll (checked at 375, 390, 768 and 1440 px)
-- Local, optimised photos via `next/image` with blur placeholders and correct `sizes`
-- Skip link, visible focus rings, semantic landmarks, `prefers-reduced-motion` respected
-- Statically prerendered pages; time and session-dependent UI renders after hydration
-- **Zero required environment variables**
+<img src="docs/screenshot-mobile.jpg" alt="Mobile view of the hero at 390 px wide" width="300">
+
+## Performance and accessibility
+
+Lighthouse, run against a local production build in December 2026:
+
+| | Performance | Accessibility | Best Practices | SEO | LCP | CLS |
+| --- | --- | --- | --- | --- | --- | --- |
+| **Desktop** | 100 | 100 | 100 | 100 | 0.8 s | 0 |
+| **Mobile** (simulated slow 4G) | 90 | 100 | 100 | 100 | 3.2 s | 0 |
+
+- The page is static HTML; only the calculator, funnel and sticky button ship their own client code
+- No runtime dependencies beyond Next.js and React: the calendar, sliders and validation are hand-written
+- Photos are stored locally and served by `next/image` at the right size, with blur placeholders
+- Fonts are self-hosted through `next/font`
+- Keyboard operable, labelled fields, managed focus, and `prefers-reduced-motion` respected
 
 ## Tech stack
 
-- [Next.js 16](https://nextjs.org) (App Router, Cache Components) + React 19
+- [Next.js 16](https://nextjs.org) (App Router) and React 19
 - TypeScript
 - Tailwind CSS v4
-- `next/font` (Fraunces + Inter), `next/image`
-- Playwright for screenshots and overflow checks
-- Deployed on Vercel (auto-deploys from `master`) with no configuration
-
-## Screenshots
-
-Full-page captures of the **live demo** at [kenneth-funnel-demo.vercel.app](https://kenneth-funnel-demo.vercel.app), taken with Playwright while running through the whole funnel at 1440 px and 390 px.
-
-| Desktop (1440 px) | Mobile (390 px) |
-| --- | --- |
-| ![Landing page, desktop](docs/landing-desktop.jpg) | ![Landing page, mobile](docs/landing-mobile.jpg) |
-
-### Funnel
-
-| Step | Desktop | Mobile |
-| --- | --- | --- |
-| Quiz, step 1 | ![Quiz step 1, desktop](docs/quiz-step1-desktop.jpg) | ![Quiz step 1, mobile](docs/quiz-step1-mobile.jpg) |
-| Contact step with validation | ![Contact step with validation errors, desktop](docs/quiz-contact-errors-desktop.jpg) | ![Contact step with validation errors, mobile](docs/quiz-contact-errors-mobile.jpg) |
-| Booking | ![Booking calendar, desktop](docs/booking-desktop.jpg) | ![Booking calendar, mobile](docs/booking-mobile.jpg) |
-| Thank you | ![Thank-you page, desktop](docs/thank-you-desktop.jpg) | ![Thank-you page, mobile](docs/thank-you-mobile.jpg) |
+- Vercel
 
 ## Local setup
 
@@ -87,16 +79,17 @@ npm install
 npm run dev
 ```
 
-Open http://localhost:3000. For a production build:
+Open http://localhost:3000. No environment variables are needed.
+
+To check a change:
 
 ```bash
-npm run build && npm start
+npm run lint && npm run build
 ```
 
-### Optional: forward leads to your CRM
+### Optional: send bookings to a CRM
 
-Leads are posted to `/api/lead`. With no configuration it runs in **demo mode** and simply returns `{ ok: true, mode: "demo" }`.
-To forward leads to Zapier, Make, n8n or a CRM webhook, set one optional variable:
+Bookings are posted to `/api/lead`. By default nothing is stored or forwarded. To forward them to Zapier, Make, n8n or a CRM, set a webhook:
 
 ```bash
 LEAD_WEBHOOK_URL=https://your-webhook-url
@@ -107,21 +100,26 @@ LEAD_WEBHOOK_URL=https://your-webhook-url
 ```
 src/
   app/
-    page.tsx                  # Landing page
-    (funnel)/get-started/     # Qualification quiz
-    (funnel)/book/            # Booking calendar
-    (funnel)/thank-you/       # Confirmation + next steps
-    api/lead/route.ts         # Lead endpoint (demo mode or webhook)
+    page.tsx              # Section order
+    api/lead/route.ts     # Demo mode, or forwards to a webhook
   components/
-    landing/                  # Hero, proof, pricing, FAQ, sticky CTAs
-    funnel/                   # Quiz, booking, thank-you, progress
-  lib/funnel.ts               # Quiz config, validation, estimate, mock calendar
-public/images/                # Licensed Unsplash photos, stored locally
-docs/                         # Screenshots
+    Sections.tsx          # Static sections: hero, proof, pricing, FAQ
+    Calculator.tsx        # ROI calculator
+    BookingFunnel.tsx     # 3-step funnel and confirmation
+    FunnelContext.tsx     # Carries the package and estimate into the funnel
+  lib/
+    calculator.ts         # ROI model and its assumptions
+    booking.ts            # Validation, sample calendar, .ics export
+public/images/            # Photography, stored locally
+docs/                     # Screenshots
 ```
+
+## About the builder
+
+**Kenneth Sabangan** builds fast, custom-coded websites, funnels and automations for service businesses, and is the founder of ScaleSolving LLC.
+
+[hello@scalesolving.com](mailto:hello@scalesolving.com) · [GitHub](https://github.com/kennysabangan)
 
 ## Credits
 
-Photos from [Unsplash](https://unsplash.com) under the Unsplash License, stored in `/public/images`.
-
-Built by [Kenneth Sabangan](https://github.com/kennysabangan).
+Photography from [Pexels](https://www.pexels.com) under the Pexels License.

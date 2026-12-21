@@ -18,7 +18,7 @@ export async function POST(request: Request) {
     const res = await fetch(webhook, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ source: "lumenridge-funnel", receivedAt: new Date().toISOString(), lead: body }),
+      body: JSON.stringify({ source: "alderway-funnel", receivedAt: new Date().toISOString(), lead: body }),
     });
     return Response.json({ ok: res.ok, mode: "webhook" }, { status: res.ok ? 200 : 502 });
   } catch {

@@ -1,10 +1,10 @@
 import type { Metadata, Viewport } from "next";
-import { Fraunces, Inter } from "next/font/google";
+import { Newsreader, Schibsted_Grotesk } from "next/font/google";
 import "./globals.css";
 
-const inter = Inter({ variable: "--font-inter", subsets: ["latin"], display: "swap" });
-const fraunces = Fraunces({
-  variable: "--font-fraunces",
+const schibsted = Schibsted_Grotesk({ variable: "--font-schibsted", subsets: ["latin"], display: "swap" });
+const newsreader = Newsreader({
+  variable: "--font-newsreader",
   subsets: ["latin"],
   display: "swap",
   axes: ["opsz"],
@@ -12,26 +12,30 @@ const fraunces = Fraunces({
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://kenneth-funnel-demo.vercel.app"),
-  title: "Lumenridge Solar | $0-Down Home Solar + Free Battery Upgrade",
+  title: "Alderway | Landing pages and booking funnels, live in 14 days",
   description:
-    "Portfolio demo by Kenneth Sabangan: a conversion-focused landing page and booking funnel for a fictional premium solar installer.",
+    "Portfolio demo by Kenneth Sabangan: a custom-coded landing page with a live ROI calculator and a 3-step booking funnel, built for a fictional studio.",
   authors: [{ name: "Kenneth Sabangan", url: "https://github.com/kennysabangan" }],
   openGraph: {
-    title: "Lumenridge Solar | Funnel demo by Kenneth Sabangan",
-    description: "Landing page, qualification quiz, booking calendar and thank-you page built with Next.js.",
-    images: ["/images/hero-installer.jpg"],
+    title: "High-converting landing page and booking funnel | Kenneth Sabangan",
+    description: "Live ROI calculator, 3-step qualification and booking flow, built with Next.js.",
+    images: ["/images/hero-owner.jpg"],
   },
 };
 
 export const viewport: Viewport = {
-  themeColor: "#ffffff",
+  themeColor: "#fbfaf7",
   colorScheme: "light",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en" className={`${inter.variable} ${fraunces.variable} antialiased`}>
-      <body className="min-h-dvh flex flex-col">{children}</body>
+    <html
+      lang="en"
+      data-scroll-behavior="smooth"
+      className={`${schibsted.variable} ${newsreader.variable} antialiased`}
+    >
+      <body className="flex min-h-dvh flex-col">{children}</body>
     </html>
   );
 }
