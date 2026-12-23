@@ -1,7 +1,7 @@
 // Sample availability, time zone handling, validation and calendar export.
 // No real calendar is connected. Slot times are UTC timestamps in milliseconds.
 
-export const EVENT = { title: "Free Funnel Review", host: "Maya Chen, Alderway", minutes: 30, place: "Google Meet" };
+export const EVENT = { title: "Free website review", host: "Maya Chen, Alderway", minutes: 30, place: "Google Meet" };
 
 const SLOT_TIMES = ["09:00", "09:30", "10:30", "13:00", "14:30", "16:00"];
 const DAYS_AHEAD = 75;

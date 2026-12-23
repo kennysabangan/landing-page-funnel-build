@@ -1,23 +1,23 @@
-@import "tailwindcss";
+/* Only scan this folder: the skill docs in .claude mention dark-theme classes. */
+@import "tailwindcss" source("..");
 
 @theme {
   --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
-  --font-display: var(--font-jakarta), ui-sans-serif, system-ui, sans-serif;
 
-  --color-surface: #f6f9fc;
-  --color-ink: #0a2540;
-  --color-body: #425466;
-  --color-muted: #6b7c93;
-  --color-line: #e3e8ee;
-  --color-blue: #006bff;
-  --color-blue-dark: #0052cc;
+  --color-surface: #f7f8f9;
+  --color-line: #e5e7eb;
+  --color-field: #8c94a3;
+  --color-ink: #111827;
+  --color-body: #4b5563;
+  --color-muted: #6b7280;
+  --color-blue: #0060e6;
+  --color-blue-dark: #004dbf;
   --color-blue-tint: #eaf2ff;
-  --color-success: #0e9f6e;
+  --color-success: #047857;
   --color-error: #c4281c;
 
-  --shadow-card: 0 1px 3px rgb(10 37 64 / 0.06);
-  --shadow-lift: 0 12px 28px -8px rgb(10 37 64 / 0.16), 0 2px 6px rgb(10 37 64 / 0.05);
-  --shadow-widget: 0 1px 8px rgb(0 0 0 / 0.08), 0 0 1px rgb(0 0 0 / 0.1);
+  --shadow-card: 0 1px 2px rgb(17 24 39 / 0.05);
+  --shadow-lift: 0 8px 20px -6px rgb(17 24 39 / 0.14), 0 1px 3px rgb(17 24 39 / 0.06);
 }
 
 :root {
@@ -39,22 +39,21 @@ body {
   line-height: 1.6;
 }
 
-h1, h2, h3 {
-  color: var(--color-ink);
-  font-family: var(--font-display);
-  letter-spacing: -0.02em;
-  text-wrap: balance;
-}
-
-p {
-  text-wrap: pretty;
-}
-
 button:not(:disabled), select, summary {
   cursor: pointer;
 }
 
 @layer base {
+  h1, h2, h3 {
+    color: var(--color-ink);
+    letter-spacing: -0.022em;
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
   :focus-visible {
     outline: 2px solid var(--color-blue);
     outline-offset: 2px;
@@ -99,7 +98,7 @@ button:not(:disabled), select, summary {
   border: 2px solid var(--color-blue);
   border-radius: 50%;
   background: #fff;
-  box-shadow: 0 1px 4px rgb(10 37 64 / 0.2);
+  box-shadow: 0 1px 4px rgb(17 24 39 / 0.2);
   transition: box-shadow 0.15s;
 }
 .range::-moz-range-thumb {
@@ -109,14 +108,14 @@ button:not(:disabled), select, summary {
   border: 2px solid var(--color-blue);
   border-radius: 50%;
   background: #fff;
-  box-shadow: 0 1px 4px rgb(10 37 64 / 0.2);
+  box-shadow: 0 1px 4px rgb(17 24 39 / 0.2);
 }
 .range:hover::-webkit-slider-thumb,
 .range:focus-visible::-webkit-slider-thumb {
-  box-shadow: 0 0 0 6px rgb(0 107 255 / 0.16);
+  box-shadow: 0 0 0 6px rgb(0 96 230 / 0.16);
 }
 .range:focus-visible::-moz-range-thumb {
-  box-shadow: 0 0 0 6px rgb(0 107 255 / 0.16);
+  box-shadow: 0 0 0 6px rgb(0 96 230 / 0.16);
 }
 
 /* Hero copy starts hidden so it can animate in. If scripts never run, this shows it anyway. */

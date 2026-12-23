@@ -5,7 +5,7 @@ import { Shell } from "@/components/booking/Shell";
 import { Widget } from "@/components/booking/Widget";
 
 export const metadata: Metadata = {
-  title: "Book a Free Funnel Review | Alderway",
+  title: "Book a free website review | Alderway",
   description: "Pick a time for a free 30-minute review of your website. Portfolio demo by Kenneth Sabangan.",
 };
 
@@ -14,10 +14,10 @@ function Loading() {
     <div className={`${card} lg:max-w-[780px]`}>
       <Host />
       <div className="min-h-[470px] flex-1 p-5 sm:p-7 lg:px-8">
-        <h2 className="text-xl font-bold">Select a Date &amp; Time</h2>
+        <h2 className="text-lg font-semibold">Select a date and time</h2>
         <noscript>
           <p className="mt-6">
-            The calendar needs JavaScript. You can also email <a href="mailto:hello@scalesolving.com">hello@scalesolving.com</a>.
+            The calendar needs JavaScript. You can also email <a href="mailto:hello@scalesolving.com" className="font-medium text-blue">hello@scalesolving.com</a>.
           </p>
         </noscript>
       </div>

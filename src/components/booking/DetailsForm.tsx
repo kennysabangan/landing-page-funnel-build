@@ -68,7 +68,7 @@ export function DetailsForm({ at, zone, notes }: { at: number; zone: string; not
 
   const field = (key: keyof Details, label: string, type: HTMLInputTypeAttribute, autoComplete: string, required = false) => (
     <div>
-      <label htmlFor={`${uid}${key}`} className="font-semibold text-ink">
+      <label htmlFor={`${uid}${key}`} className="font-medium text-ink">
         {label}
         {required && <span aria-hidden="true"> *</span>}
       </label>
@@ -83,7 +83,7 @@ export function DetailsForm({ at, zone, notes }: { at: number; zone: string; not
         aria-describedby={errors[key] ? `${uid}${key}-error` : undefined}
         value={values[key]}
         onChange={(e) => set(key, e.target.value)}
-        className={`${input} h-12 ${errors[key] ? "border-error" : "border-line"}`}
+        className={`${input} h-12 ${errors[key] ? "border-error" : "border-field"}`}
       />
       {errors[key] && (
         <p id={`${uid}${key}-error`} className="mt-1.5 text-sm text-error">
@@ -103,15 +103,15 @@ export function DetailsForm({ at, zone, notes }: { at: number; zone: string; not
         <button
           type="button"
           onClick={() => setWithGuests(true)}
-          className="min-h-11 rounded-lg border border-blue px-4 font-semibold text-blue transition duration-150 hover:bg-blue-tint active:scale-[0.98]"
+          className="min-h-11 rounded-lg border border-blue px-4 font-semibold text-blue transition-colors duration-150 hover:bg-blue-tint"
         >
-          Add Guests
+          Add guests
         </button>
       )}
       {field("website", "Business website", "text", "url")}
       <div>
-        <label htmlFor={`${uid}notes`} className="block font-semibold text-ink">
-          Please share anything that will help prepare for our meeting.
+        <label htmlFor={`${uid}notes`} className="block font-medium text-ink">
+          Anything we should know before the call?
         </label>
         <textarea
           id={`${uid}notes`}
@@ -119,12 +119,12 @@ export function DetailsForm({ at, zone, notes }: { at: number; zone: string; not
           rows={3}
           value={values.notes}
           onChange={(e) => set("notes", e.target.value)}
-          className={`${input} border-line py-3`}
+          className={`${input} field-sizing-content min-h-26 border-field py-3`}
         />
       </div>
       <div>
         <button type="submit" disabled={status === "sending"} className={`${btnPrimary} w-full sm:w-auto`}>
-          {status === "sending" ? "Scheduling…" : "Schedule Event"}
+          {status === "sending" ? "Scheduling…" : "Schedule call"}
         </button>
         <p role="alert" className="text-sm text-error">
           {status === "failed" && <span className="mt-3 block">That did not go through. Your details are still here, so please try again.</span>}

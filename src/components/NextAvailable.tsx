@@ -10,9 +10,9 @@ function Card({ href, when }: { href: string; when: string }) {
   return (
     <Link
       href={href}
-      className="flex items-center gap-3.5 rounded-xl border border-line bg-white py-3.5 pr-5 pl-4 shadow-lift transition duration-150 hover:border-blue"
+      className="flex items-center gap-3.5 rounded-xl border border-line bg-white py-3.5 pr-5 pl-4 shadow-lift transition-colors duration-150 hover:border-blue"
     >
-      <span className="grid size-10 place-items-center rounded-lg bg-blue-tint text-blue">
+      <span className="grid size-10 place-items-center rounded-lg bg-blue-tint text-blue-dark">
         <Icon name="calendar" />
       </span>
       <span className="block leading-snug">

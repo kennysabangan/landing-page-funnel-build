@@ -25,7 +25,7 @@ export function Calendar({ open, today, selected, onSelect }: Props) {
   const go = (by: number) => setView({ month: addMonths(month, by), dir: by });
 
   const arrow =
-    "grid size-11 place-items-center rounded-full text-blue transition duration-150 enabled:bg-blue-tint enabled:hover:bg-[#d6e6ff] disabled:text-muted/50";
+    "grid size-11 place-items-center rounded-full transition-colors duration-150 enabled:bg-blue-tint enabled:text-blue-dark enabled:hover:bg-[#d6e6ff] disabled:text-muted/50";
 
   return (
     <div>
@@ -33,7 +33,7 @@ export function Calendar({ open, today, selected, onSelect }: Props) {
         <button type="button" className={arrow} disabled={month <= first} onClick={() => go(-1)} aria-label="Previous month">
           <Icon name="left" />
         </button>
-        <p aria-live="polite" className="w-44 text-center text-ink">
+        <p aria-live="polite" className="w-44 text-center font-medium text-ink tabular-nums">
           {formatMonth(month)}
         </p>
         <button type="button" className={arrow} disabled={month >= last} onClick={() => go(1)} aria-label="Next month">
@@ -41,7 +41,7 @@ export function Calendar({ open, today, selected, onSelect }: Props) {
         </button>
       </div>
 
-      <div aria-hidden="true" className="mt-4 grid grid-cols-7 text-center text-xs font-medium text-muted uppercase">
+      <div aria-hidden="true" className="mt-4 grid grid-cols-7 text-center text-xs font-medium text-muted">
         {WEEKDAYS.map((d) => (
           <span key={d}>{d}</span>
         ))}
@@ -57,7 +57,7 @@ export function Calendar({ open, today, selected, onSelect }: Props) {
             initial="enter"
             animate="center"
             exit="exit"
-            transition={{ duration: 0.3, ease: EASE }}
+            transition={{ duration: 0.22, ease: EASE }}
             className="absolute inset-x-0 top-0 grid auto-rows-[52px] grid-cols-7 place-items-center"
           >
             {monthGrid(month).map((day, i) =>
@@ -90,21 +90,28 @@ function Day(props: { day: string; available: boolean; isToday: boolean; selecte
       aria-pressed={available ? selected : undefined}
       aria-label={`${formatDay(day)}, ${available ? "times available" : "no times available"}`}
       onClick={() => onSelect(day)}
-      className={`relative grid size-10 place-items-center rounded-full text-base sm:size-11 leading-none tabular-nums -outline-offset-2 transition-colors duration-150 ${
+      className={`group relative grid h-11 w-full max-w-11 place-items-center rounded-full text-base leading-none tabular-nums -outline-offset-2 transition-colors duration-150 ${
         available
           ? selected
-            ? "font-bold text-white outline-offset-1"
-            : "bg-blue-tint font-bold text-blue hover:bg-[#d0e2ff]"
+            ? "font-semibold text-white outline-offset-1"
+            : "font-semibold text-blue-dark"
           : "text-muted"
       }`}
     >
+      {/* The circle is drawn slightly inside the 44px button so neighbours never touch on a phone. */}
+      {available && (
+        <span
+          aria-hidden="true"
+          className="absolute inset-0.5 rounded-full bg-blue-tint transition-colors duration-150 group-hover:bg-[#d0e2ff] sm:inset-0"
+        />
+      )}
       {selected && (
         <motion.span
           aria-hidden="true"
-          initial={{ scale: 0.4 }}
-          animate={{ scale: 1 }}
-          transition={{ type: "spring", stiffness: 520, damping: 26 }}
-          className="absolute inset-0 rounded-full bg-blue"
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          transition={{ duration: 0.15 }}
+          className="absolute inset-0.5 rounded-full bg-blue sm:inset-0"
         />
       )}
       <span className="relative">{Number(day.slice(8))}</span>

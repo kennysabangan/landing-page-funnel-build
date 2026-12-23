@@ -4,7 +4,7 @@
 
 ### [View the live demo: kenneth-funnel-demo.vercel.app](https://kenneth-funnel-demo.vercel.app)
 
-![Desktop landing page with headline, booking button, team photo and client names](docs/screenshot-desktop.jpg)
+![Desktop landing page with headline, booking button, team photo and next available time](docs/screenshot-desktop.jpg)
 
 > Portfolio demo. Alderway is a **fictional** agency. Its clients, reviews, prices and results are sample data. No real calendar is connected and no email is sent.
 
@@ -15,6 +15,8 @@
 | ![Scheduling widget with a date and a 10:30am time selected](docs/screenshot-booking.jpg) | ![Confirmation page with the meeting summary and calendar buttons](docs/screenshot-confirmation.jpg) |
 
 <img src="docs/screenshot-mobile.jpg" alt="Landing page on a phone" width="300">
+
+Every page and state, on desktop and mobile, is in the [screen map](docs/SCREEN_MAP.md).
 
 ## Features
 
@@ -32,6 +34,7 @@
 - Calculator numbers or the chosen plan carry over into the meeting notes
 - Helpful errors next to each field, and nothing is lost if sending fails
 - The browser Back button works between steps
+- Clear pages for a missing link, a load error and an empty confirmation
 - Confirmation page with a real `.ics` download and a Google Calendar link
 
 **Quality**
@@ -46,6 +49,7 @@
 - TypeScript
 - Tailwind CSS v4
 - [Motion](https://motion.dev) (formerly Framer Motion)
+- [Lucide](https://lucide.dev) icons
 - Vercel
 
 ## Local setup
@@ -100,6 +104,8 @@ src/
     estimate.ts           # Calculator model
     plans.ts              # Pricing plans
 public/photos/            # Photography, stored locally
+scripts/screen-map.mjs    # Captures and checks every screen
+docs/SCREEN_MAP.md        # Screen map and audit results
 ```
 
 ## Credits
@@ -108,4 +114,4 @@ Photography from [Unsplash](https://unsplash.com) under the Unsplash License.
 
 ---
 
-**Built by Kenneth Sabangan** · ScaleSolving LLC · [hello@scalesolving.com](mailto:hello@scalesolving.com)
+**Built by Kenneth Sabangan**, ScaleSolving LLC, [hello@scalesolving.com](mailto:hello@scalesolving.com)

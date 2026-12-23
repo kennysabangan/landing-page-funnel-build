@@ -7,6 +7,7 @@ import { EASE } from "./Motion";
 import { Icon, btnPrimary, container } from "./ui";
 
 const LINKS = [
+  ["#estimate", "Estimate"],
   ["#how", "How it works"],
   ["#results", "Results"],
   ["#pricing", "Pricing"],
@@ -48,7 +49,7 @@ export function Nav() {
       }`}
     >
       <div className={`${container} flex h-[67px] items-center gap-3`}>
-        <Link href="/" className="mr-auto font-display text-xl font-bold tracking-[-0.02em] text-ink lg:mr-0 lg:flex-1">
+        <Link href="/" className="mr-auto inline-flex min-h-11 items-center text-xl font-semibold tracking-[-0.022em] text-ink lg:mr-0 lg:flex-1">
           Alderway
         </Link>
         <nav aria-label="Main" className="hidden gap-8 text-[0.9375rem] font-medium text-ink lg:flex">
@@ -58,13 +59,7 @@ export function Nav() {
             </a>
           ))}
         </nav>
-        <div className="flex items-center gap-2 lg:flex-1 lg:justify-end lg:gap-6">
-          <a
-            href="#estimate"
-            className="hidden py-2 text-[0.9375rem] font-medium text-ink transition-colors duration-150 hover:text-blue lg:block"
-          >
-            See estimate
-          </a>
+        <div className="flex items-center gap-2 lg:flex-1 lg:justify-end">
           <Link href="/book" className={`${btnPrimary} min-h-11! px-5! text-[0.9375rem]!`}>
             Book<span className="hidden sm:inline">&nbsp;a free call</span>
           </Link>
@@ -74,9 +69,9 @@ export function Nav() {
             aria-controls={menuId}
             aria-label={open ? "Close menu" : "Open menu"}
             onClick={() => setOpen(!open)}
-            className="-mr-2.5 grid size-11 place-items-center rounded-lg text-ink lg:hidden"
+            className="-mr-3 grid size-11 place-items-center rounded-lg text-ink lg:hidden"
           >
-            <Icon name={open ? "close" : "menu"} className="size-6" />
+            <Icon name={open ? "close" : "menu"} />
           </button>
         </div>
       </div>
@@ -85,13 +80,13 @@ export function Nav() {
           <motion.nav
             id={menuId}
             aria-label="Mobile"
-            initial={{ opacity: 0, y: -8 }}
+            initial={{ opacity: 0, y: -4 }}
             animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -8 }}
+            exit={{ opacity: 0, y: -4 }}
             transition={{ duration: 0.2, ease: EASE }}
             className="absolute inset-x-0 top-full border-b border-line bg-white px-5 pt-2 pb-6 shadow-lift lg:hidden"
           >
-            {[...LINKS, ["#estimate", "See estimate"]].map(([href, label]) => (
+            {LINKS.map(([href, label]) => (
               <a
                 key={href}
                 href={href}

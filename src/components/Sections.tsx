@@ -8,14 +8,14 @@ import harrow from "../../public/photos/client-harrow.jpg";
 import launchDay from "../../public/photos/launch-day.jpg";
 import teamTable from "../../public/photos/team-table.jpg";
 import { Reveal } from "./Motion";
-import { Heading, Icon, btnOutline, btnPrimary, btnWhite, container, section } from "./ui";
+import { Heading, Icon, btnOutline, btnPrimary, container, section } from "./ui";
 
 const thirds = "(min-width: 1200px) 370px, (min-width: 1024px) 31vw, 100vw";
 
 const BENEFITS: { title: string; text: string; image: StaticImageData; alt: string; position?: string }[] = [
   {
     title: "Pages built to convert",
-    text: "One offer, one clear next step, and words your customers actually use. Nothing to get lost in.",
+    text: "One offer, one clear next step, and words your customers use.",
     image: teamTable,
     alt: "Colleagues reviewing page designs on laptops around a table",
   },
@@ -44,12 +44,12 @@ export function Benefits() {
           </Heading>
         </Reveal>
         <div className="mt-12 grid gap-12 lg:grid-cols-3 lg:gap-8">
-          {BENEFITS.map((b, i) => (
-            <Reveal key={b.title} delay={i * 0.08}>
+          {BENEFITS.map((b) => (
+            <Reveal key={b.title}>
               <div className="relative aspect-3/2 overflow-hidden rounded-xl border border-line bg-surface">
                 <Image src={b.image} alt={b.alt} fill sizes={thirds} className={`object-cover ${b.position ?? ""}`} />
               </div>
-              <h3 className="mt-6 text-xl font-bold">{b.title}</h3>
+              <h3 className="mt-6 text-xl font-semibold">{b.title}</h3>
               <p className="mt-2">{b.text}</p>
             </Reveal>
           ))}
@@ -62,21 +62,24 @@ export function Benefits() {
 const RESULTS = [
   {
     business: "Brightwell Physio",
-    outcome: "Online bookings up 41% in 60 days",
+    outcome: "41% more online bookings",
+    basis: "First 60 days after launch, compared with the 60 days before.",
     quote: "Patients book themselves in the evening now, and my front desk is calm again.",
     person: "Renee Castillo, owner",
     image: brightwell,
   },
   {
     business: "Fennel & Rye Catering",
-    outcome: "Twice as many tasting calls in the first month",
+    outcome: "Twice as many tasting calls",
+    basis: "First month after launch, compared with the month before.",
     quote: "People arrive on the call knowing the price, so we talk about the menu.",
     person: "Ivy Lindqvist, founder",
     image: fennel,
   },
   {
     business: "Harrow Dental",
-    outcome: "18 more new-patient calls every month",
+    outcome: "18 more patient calls a month",
+    basis: "Three-month average after launch, compared with the three months before.",
     quote: "It took one short meeting, and the page was live twelve days later.",
     person: "Martin Hale, practice manager",
     image: harrow,
@@ -93,17 +96,20 @@ export function Results() {
           </Heading>
         </Reveal>
         <div className="mt-12 grid gap-6 lg:grid-cols-3">
-          {RESULTS.map((r, i) => (
-            <Reveal key={r.business} delay={i * 0.08} className="h-full">
+          {RESULTS.map((r) => (
+            <Reveal key={r.business} className="h-full">
               <article className="flex h-full flex-col overflow-hidden rounded-xl border border-line bg-white shadow-card">
                 <div className="relative aspect-6/5">
                   <Image src={r.image} alt={r.person} fill sizes={thirds} className="object-cover" />
                 </div>
-                <div className="flex flex-1 flex-col p-7">
-                  <p className="font-semibold text-blue">{r.business}</p>
-                  <h3 className="mt-2 text-2xl leading-tight font-bold">{r.outcome}</h3>
-                  <blockquote className="mt-4 mb-6">“{r.quote}”</blockquote>
-                  <p className="mt-auto text-sm font-medium text-ink">{r.person}</p>
+                <div className="flex flex-1 flex-col p-6 sm:p-7">
+                  <h3 className="text-2xl leading-tight font-semibold tabular-nums">{r.outcome}</h3>
+                  <p className="mt-2 text-sm tabular-nums">{r.basis}</p>
+                  <blockquote className="mt-5 mb-6 text-ink">“{r.quote}”</blockquote>
+                  <p className="mt-auto text-sm">
+                    <span className="block font-medium text-ink">{r.person}</span>
+                    {r.business}
+                  </p>
                 </div>
               </article>
             </Reveal>
@@ -124,25 +130,23 @@ export function Pricing() {
           </Heading>
         </Reveal>
         <div className="mt-12 grid gap-6 lg:grid-cols-3">
-          {PLANS.map((p, i) => (
-            <Reveal key={p.id} delay={i * 0.08} className="h-full">
+          {PLANS.map((p) => (
+            <Reveal key={p.id} className="h-full">
               <div
-                className={`flex h-full flex-col rounded-xl bg-white p-8 ${
-                  p.featured
-                    ? "border-2 border-blue shadow-card transition duration-200 hover:-translate-y-0.5 hover:shadow-lift"
-                    : "border border-line shadow-card"
+                className={`flex h-full flex-col rounded-xl border bg-white p-6 shadow-card sm:p-8 lg:max-xl:p-6 ${
+                  p.featured ? "border-blue ring-1 ring-blue" : "border-line"
                 }`}
               >
-                <h3 className="text-xl leading-snug font-bold lg:min-h-[3.5rem]">{p.name}</h3>
-                <p className="mt-5 font-display text-5xl leading-none font-extrabold tracking-[-0.03em] text-ink tabular-nums">
+                <h3 className="text-lg leading-snug font-semibold">{p.name}</h3>
+                <p className="mt-4 text-5xl leading-none font-semibold tracking-[-0.035em] text-ink tabular-nums">
                   {p.price}
-                  {p.unit && <span className="ml-2 font-sans text-base font-normal tracking-normal text-body">{p.unit}</span>}
+                  {p.unit && <span className="ml-2 text-base font-normal tracking-normal text-body">{p.unit}</span>}
                 </p>
                 <p className="mt-4">{p.blurb}</p>
                 <ul className="my-8 space-y-3 border-t border-line pt-7 text-base text-ink">
                   {p.items.map((it) => (
                     <li key={it} className="flex gap-3">
-                      <Icon name="check" className="mt-0.5 size-5 text-blue" />
+                      <Icon name="check" className="mt-[3px] text-blue" />
                       {it}
                     </li>
                   ))}
@@ -162,16 +166,16 @@ export function Pricing() {
 
 export function FinalCta() {
   return (
-    <section className={`${container} pb-20 lg:pb-28`}>
-      <Reveal>
-        <div className="flex flex-col gap-8 rounded-xl bg-ink px-6 py-14 sm:px-14 sm:py-20 lg:flex-row lg:items-center lg:justify-between">
-          <h2 className="max-w-[16ch] text-[2.25rem] leading-[1.1] font-extrabold text-white! sm:text-[3.25rem]">
-            See what a better page could book for you.
-          </h2>
-          <Link href="/book" className={`${btnWhite} min-h-14! px-8!`}>
-            Book a free call
-          </Link>
-        </div>
+    <section className="border-t border-line bg-surface">
+      <Reveal
+        className={`${container} flex flex-col gap-8 py-16 lg:flex-row lg:items-center lg:justify-between lg:py-24`}
+      >
+        <h2 className="max-w-[20ch] text-[2rem] leading-[1.15] font-semibold sm:text-[2.75rem]">
+          See what a better page could book for you
+        </h2>
+        <Link href="/book" className={btnPrimary}>
+          Book a free call
+        </Link>
       </Reveal>
     </section>
   );
@@ -182,13 +186,13 @@ export function Footer() {
     <footer className="border-t border-line">
       <div className={`${container} flex flex-col gap-6 py-10 text-sm lg:flex-row lg:items-center lg:justify-between`}>
         <div>
-          <p className="font-display text-lg font-bold tracking-[-0.02em] text-ink">Alderway</p>
+          <p className="text-lg font-semibold tracking-[-0.022em] text-ink">Alderway</p>
           <p className="mt-2 max-w-[70ch]">
-            Portfolio demo by Kenneth Sabangan · ScaleSolving LLC · Alderway is fictional. Clients, reviews, prices and
-            results are sample data.
+            Portfolio demo by Kenneth Sabangan, ScaleSolving LLC. Alderway is a fictional agency. Its clients, reviews,
+            prices and results are sample data.
           </p>
         </div>
-        <a href="mailto:hello@scalesolving.com" className="font-semibold text-blue hover:text-blue-dark">
+        <a href="mailto:hello@scalesolving.com" className="inline-flex min-h-11 items-center self-start font-medium text-blue hover:text-blue-dark lg:self-auto">
           hello@scalesolving.com
         </a>
       </div>

@@ -1,10 +1,7 @@
 import type { Metadata, Viewport } from "next";
-import { Inter, Plus_Jakarta_Sans } from "next/font/google";
 import { Motion } from "@/components/Motion";
+import { inter } from "./fonts";
 import "./globals.css";
-
-const inter = Inter({ variable: "--font-inter", subsets: ["latin"], display: "swap" });
-const jakarta = Plus_Jakarta_Sans({ variable: "--font-jakarta", subsets: ["latin"], display: "swap" });
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://kenneth-funnel-demo.vercel.app"),
@@ -29,7 +26,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     <html
       lang="en"
       data-scroll-behavior="smooth"
-      className={`${inter.variable} ${jakarta.variable} antialiased`}
+      className={`${inter.variable} antialiased`}
     >
       <body className="min-h-dvh">
         <Motion>{children}</Motion>

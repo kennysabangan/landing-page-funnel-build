@@ -18,9 +18,9 @@ export const PLANS: Plan[] = [
   },
   {
     id: "funnel",
-    name: "Landing page + booking funnel",
+    name: "Landing page and booking",
     price: "$5,900",
-    blurb: "The page, plus a calendar that fills itself.",
+    blurb: "The page, plus a booking calendar.",
     items: [
       "Everything in Landing page",
       "Booking calendar on your site",
@@ -36,6 +36,6 @@ export const PLANS: Plan[] = [
     price: "$1,200",
     unit: "a month",
     blurb: "Steady improvements after launch.",
-    items: ["One tested change every month", "A plain-English monthly report", "Unlimited small edits", "Cancel any time"],
+    items: ["One tested change every month", "A one-page monthly report", "Unlimited small edits", "Cancel any time"],
   },
 ];
