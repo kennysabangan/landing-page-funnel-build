@@ -33,8 +33,8 @@ export function Reveal({ children, className, delay = 0 }: { children: ReactNode
         done.current = true;
         animate(
           el,
-          { opacity: [0, 1], transform: ["translateY(20px)", "translateY(0px)"] },
-          { duration: 0.5, ease: EASE, delay },
+          { opacity: [0, 1], transform: ["translateY(8px)", "translateY(0px)"] },
+          { duration: 0.25, ease: EASE, delay },
         ).then(() => {
           el.style.transform = "";
         });

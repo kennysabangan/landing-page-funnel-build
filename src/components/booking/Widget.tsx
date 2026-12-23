@@ -15,14 +15,14 @@ import { Times } from "./Times";
 import { ZonePicker } from "./ZonePicker";
 
 const fade = {
-  initial: { opacity: 0, x: 20 },
+  initial: { opacity: 0, x: 8 },
   animate: { opacity: 1, x: 0 },
-  exit: { opacity: 0, x: -20 },
+  exit: { opacity: 0, x: -8 },
   transition: { duration: 0.22, ease: EASE },
 };
 
 const roundBack =
-  "grid size-11 shrink-0 place-items-center rounded-full border border-line text-blue transition duration-150 hover:bg-blue-tint active:scale-[0.98]";
+  "grid size-11 shrink-0 place-items-center rounded-full border border-field text-blue transition-colors duration-150 hover:bg-blue-tint";
 
 /** Turns what the visitor chose on the landing page into a first line for the notes box. */
 function startingNotes(params: URLSearchParams) {
@@ -71,7 +71,7 @@ function Scheduler() {
   const reveal = (target: HTMLElement | null) => {
     target?.focus({ preventScroll: true });
     if (window.innerWidth < 1024) target?.scrollIntoView({ block: "center" });
-    else top.current?.scrollIntoView({ block: "nearest" });
+    else if (top.current && top.current.getBoundingClientRect().top < 0) top.current.scrollIntoView({ block: "start" });
   };
 
   const step = confirmed ? "details" : "time";
@@ -112,7 +112,7 @@ function Scheduler() {
   return (
     <div
       ref={top}
-      className={`${card} lg:transition-[max-width] lg:duration-300 lg:ease-out ${day || confirmed ? "lg:max-w-[1060px]" : "lg:max-w-[780px]"}`}
+      className={`${card} lg:transition-[max-width] lg:duration-200 lg:ease-out ${day && !confirmed ? "lg:max-w-[1060px]" : "lg:max-w-[780px]"}`}
     >
       <Host
         back={
@@ -126,13 +126,13 @@ function Scheduler() {
         {confirmed ? (
           <motion.div
             key="chosen"
-            initial={{ opacity: 0, y: 8 }}
+            initial={{ opacity: 0, y: 4 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.35, delay: 0.1, ease: EASE }}
+            transition={{ duration: 0.2, ease: EASE }}
             className="space-y-3 lg:space-y-4"
           >
             <Row icon="calendar">
-              <span className="text-ink">
+              <span className="text-ink tabular-nums">
                 {formatRange(confirmed, zone)}, {formatFullDay(confirmed, zone)}
               </span>
             </Row>
@@ -147,16 +147,16 @@ function Scheduler() {
         <AnimatePresence mode="wait" initial={false}>
           {confirmed ? (
             <motion.section key="details" {...fade} className="p-5 sm:p-7 lg:px-10">
-              <h2 ref={heading} tabIndex={-1} className="text-xl font-bold outline-none">
-                Enter Details
+              <h2 ref={heading} tabIndex={-1} className="text-lg font-semibold outline-none">
+                Enter your details
               </h2>
               <DetailsForm at={confirmed} zone={zone} notes={startingNotes(params)} />
             </motion.section>
           ) : (
             <motion.section key="time" {...fade} className="lg:flex">
               <div className={`p-5 sm:p-7 lg:w-[500px] lg:shrink-0 lg:px-8 ${day ? "max-lg:hidden" : ""}`}>
-                <h2 ref={heading} tabIndex={-1} className="text-xl font-bold outline-none">
-                  Select a Date &amp; Time
+                <h2 ref={heading} tabIndex={-1} className="text-lg font-semibold outline-none">
+                  Select a date and time
                 </h2>
                 <div className="mt-6">
                   <Calendar
@@ -184,7 +184,7 @@ function Scheduler() {
                     <h3
                       ref={timesHeading}
                       tabIndex={-1}
-                      className="font-sans text-base font-medium tracking-normal! whitespace-nowrap outline-none"
+                      className="text-base font-medium tracking-normal whitespace-nowrap outline-none"
                     >
                       {formatDay(day)}
                     </h3>

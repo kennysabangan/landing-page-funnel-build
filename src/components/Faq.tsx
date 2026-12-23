@@ -3,7 +3,7 @@
 import { AnimatePresence, motion } from "motion/react";
 import { useId, useState } from "react";
 import { EASE, Reveal } from "./Motion";
-import { Icon, container, section } from "./ui";
+import { Icon, container } from "./ui";
 
 const FAQS = [
   ["What happens on the free call?", "We look at your current website together for 30 minutes. You leave with the three changes most likely to bring in more bookings, whether or not you hire us."],
@@ -19,16 +19,16 @@ function Item({ q, a, first }: { q: string; a: string; first: boolean }) {
   const id = useId();
   return (
     <div className="border-b border-line">
-      <h3 className="tracking-[-0.01em]!">
+      <h3 className="tracking-[-0.01em]">
         <button
           type="button"
           aria-expanded={open}
           aria-controls={id}
           onClick={() => setOpen(!open)}
-          className="flex w-full items-center justify-between gap-6 py-6 text-left text-lg font-bold transition-colors duration-150 hover:text-blue"
+          className="flex w-full items-center justify-between gap-6 py-6 text-left text-lg font-semibold transition-colors duration-150 hover:text-blue"
         >
           {q}
-          <motion.span initial={false} animate={{ rotate: open ? 45 : 0 }} transition={{ duration: 0.25, ease: EASE }} className="text-blue">
+          <motion.span initial={false} animate={{ rotate: open ? 45 : 0 }} transition={{ duration: 0.2, ease: EASE }} className="text-blue">
             <Icon name="plus" />
           </motion.span>
         </button>
@@ -40,7 +40,7 @@ function Item({ q, a, first }: { q: string; a: string; first: boolean }) {
               initial={{ height: 0, opacity: 0 }}
               animate={{ height: "auto", opacity: 1 }}
               exit={{ height: 0, opacity: 0 }}
-              transition={{ duration: 0.3, ease: EASE }}
+              transition={{ duration: 0.2, ease: EASE }}
               className="overflow-hidden"
             >
               <p className="max-w-[60ch] pb-6">{a}</p>
@@ -54,13 +54,13 @@ function Item({ q, a, first }: { q: string; a: string; first: boolean }) {
 
 export function Faq() {
   return (
-    <section id="faq" className={section}>
+    <section id="faq" className="scroll-mt-10 pb-20 lg:pb-28">
       <Reveal className={`${container} grid gap-8 lg:grid-cols-[1fr_1.7fr] lg:gap-16`}>
         <div>
-          <h2 className="text-[2rem] leading-[1.15] font-bold sm:text-[2.5rem]">Questions owners ask us</h2>
+          <h2 className="text-[2rem] leading-[1.15] font-semibold sm:text-[2.5rem]">Questions owners ask us</h2>
           <p className="mt-4">
             Something else?{" "}
-            <a href="mailto:hello@scalesolving.com" className="font-semibold text-blue hover:text-blue-dark">
+            <a href="mailto:hello@scalesolving.com" className="font-medium text-blue hover:text-blue-dark">
               Email us
             </a>
             .

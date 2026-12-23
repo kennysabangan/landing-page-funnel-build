@@ -4,10 +4,10 @@ import { AnimatePresence, motion } from "motion/react";
 import { formatDay, formatTime } from "@/lib/booking";
 import { EASE } from "../Motion";
 
-const list = { show: { transition: { staggerChildren: 0.03 } } };
+const list = { show: { transition: { staggerChildren: 0.015 } } };
 const row = {
-  hide: { opacity: 0, x: 24 },
-  show: { opacity: 1, x: 0, transition: { duration: 0.3, ease: EASE } },
+  hide: { opacity: 0, x: 8 },
+  show: { opacity: 1, x: 0, transition: { duration: 0.2, ease: EASE } },
 };
 
 type Props = {
@@ -38,10 +38,10 @@ export function Times({ day, slots, zone, picked, onPick, onNext }: Props) {
               type="button"
               aria-pressed={on}
               onClick={() => onPick(at)}
-              className={`min-w-0 flex-1 rounded-md font-bold whitespace-nowrap transition-colors duration-150 ${
+              className={`min-w-0 flex-1 rounded-md font-semibold whitespace-nowrap tabular-nums transition-colors duration-150 ${
                 on
-                  ? "mr-1 bg-[#5f7490] text-white"
-                  : "border border-blue bg-white text-blue hover:border-2 active:bg-blue-tint"
+                  ? "mr-1 bg-body text-white"
+                  : "border border-blue bg-white text-blue hover:bg-blue-tint hover:text-blue-dark"
               }`}
             >
               {time}
@@ -60,7 +60,7 @@ export function Times({ day, slots, zone, picked, onPick, onNext }: Props) {
                       type="button"
                       onClick={onNext}
                       aria-label={`Next, confirm ${time}`}
-                      className="size-full rounded-md bg-blue font-bold whitespace-nowrap text-white -outline-offset-4 outline-white! transition-colors duration-150 hover:bg-blue-dark active:scale-[0.98]"
+                      className="size-full rounded-md bg-blue font-semibold whitespace-nowrap text-white -outline-offset-4 outline-white! transition-colors duration-150 hover:bg-blue-dark active:bg-blue-dark"
                     >
                       Next
                     </button>

@@ -1,11 +1,11 @@
 "use client";
 
-import { motion, useSpring, useTransform } from "motion/react";
+import { animate, motion, useMotionValue, useReducedMotion, useTransform } from "motion/react";
 import Link from "next/link";
 import { useEffect, useId, useState, type CSSProperties } from "react";
 import { monthlyLift } from "@/lib/estimate";
 import { Reveal } from "./Motion";
-import { Heading, btnWhite, container, section } from "./ui";
+import { Heading, btnPrimary, container, section } from "./ui";
 
 const count = (n: number) => n.toLocaleString("en-US");
 const dollars = (n: number) => `$${count(n)}`;
@@ -26,7 +26,7 @@ function Slider(props: {
       <label htmlFor={id} className="block font-medium text-ink">
         {label}
       </label>
-      <p aria-hidden="true" className="mt-1 font-display text-4xl font-bold tracking-[-0.02em] text-ink tabular-nums">
+      <p aria-hidden="true" className="mt-1 text-4xl font-semibold tracking-[-0.022em] text-ink tabular-nums">
         {format(value)}
       </p>
       <input
@@ -50,9 +50,13 @@ function Slider(props: {
 }
 
 function RollingDollars({ value }: { value: number }) {
-  const spring = useSpring(value, { stiffness: 140, damping: 19, mass: 0.7 });
-  const text = useTransform(spring, (v) => `+${dollars(Math.max(0, Math.round(v)))}`);
-  useEffect(() => spring.set(value), [spring, value]);
+  const reduced = useReducedMotion();
+  const shown = useMotionValue(value);
+  const text = useTransform(shown, (v) => `+${dollars(Math.round(v))}`);
+  useEffect(() => {
+    const rolling = animate(shown, value, { duration: reduced ? 0 : 0.25, ease: "easeOut" });
+    return () => rolling.stop();
+  }, [shown, value, reduced]);
   return <motion.span aria-hidden="true">{text}</motion.span>;
 }
 
@@ -70,8 +74,8 @@ export function Estimator() {
           </Heading>
         </Reveal>
         <Reveal className="mt-12">
-          <div className="grid rounded-xl border border-line bg-white p-3 shadow-card lg:grid-cols-2">
-            <div className="flex flex-col justify-center gap-10 px-3 py-7 sm:p-10">
+          <div className="grid overflow-hidden rounded-xl border border-line bg-white shadow-card lg:grid-cols-2">
+            <div className="flex flex-col justify-center gap-10 p-6 sm:p-10">
               <Slider
                 label="Website visitors a month"
                 value={visitors}
@@ -91,19 +95,19 @@ export function Estimator() {
                 onChange={setValue}
               />
             </div>
-            <div className="flex flex-col rounded-lg bg-ink p-6 text-white sm:p-10">
-              <p className="text-lg font-medium">Estimated extra revenue a month</p>
-              <p className="mt-6 font-display text-[3.25rem] leading-none font-extrabold tracking-[-0.03em] tabular-nums sm:text-7xl lg:mt-auto">
+            <div className="flex flex-col justify-center border-t border-line p-6 sm:p-10 lg:border-t-0 lg:border-l">
+              <p className="font-medium text-ink">Estimated extra revenue a month</p>
+              <p className="mt-4 text-[3.25rem] leading-none font-semibold tracking-[-0.035em] text-ink tabular-nums sm:text-7xl">
                 <RollingDollars value={result} />
                 <output className="sr-only">{dollars(result)} extra a month</output>
               </p>
-              <p className="mt-6 text-[0.8125rem] leading-relaxed text-white/75 tabular-nums lg:mb-auto">
-                {count(visitors)} visitors × 2% enquiry rate × 38% lift × 25% close rate × {dollars(value)} per customer.
+              <p className="mt-6 max-w-[52ch] text-sm leading-relaxed tabular-nums">
+                {count(visitors)} visitors × 2% inquiry rate × 38% more inquiries × 25% close rate × {dollars(value)} per customer.
                 An estimate, not a promise.
               </p>
               <Link
                 href={`/book?visitors=${visitors}&value=${value}`}
-                className={`${btnWhite} mt-8 w-full sm:w-auto sm:self-start`}
+                className={`${btnPrimary} mt-8 w-full sm:w-auto sm:self-start`}
               >
                 Bring this to a call
               </Link>

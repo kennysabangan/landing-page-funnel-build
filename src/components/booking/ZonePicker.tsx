@@ -7,14 +7,14 @@ export function ZonePicker({ zone, home, onChange }: { zone: string; home: strin
   const id = useId();
   return (
     <Row icon="globe">
-      {/* The select sits invisibly over the label so long zone names can wrap. */}
+      {/* The select sits invisibly over this text so long zone names can wrap. */}
       <div className="group relative -mx-1 rounded px-1 outline-blue has-focus-visible:outline-2">
         <span aria-hidden="true" className="text-ink group-hover:text-blue">
-          {zoneLabel(zone)}&nbsp;
-          <Icon name="down" className="inline size-4 align-[-0.2em]" />
+          {zoneLabel(zone)}
         </span>
-        <span aria-hidden="true" className="block text-sm font-normal">
-          (you can change this)
+        <span aria-hidden="true" className="flex items-center gap-1 text-sm text-blue">
+          Change time zone
+          <Icon name="down" />
         </span>
         <label htmlFor={id} className="sr-only">
           Time zone
